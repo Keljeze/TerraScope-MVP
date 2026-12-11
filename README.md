@@ -8,7 +8,7 @@ This repository contains only the showcase page. It holds generalised locations
 home names, scores, scoring method or product code. The full product is proprietary
 and is shown in guided walkthroughs.
 
-Served at https://demo.terrascopeintelligence.co.uk through GitHub Pages
+Served at https://www.terrascopeintelligence.co.uk through GitHub Pages
 ("Deploy from a branch", main, root). The `CNAME` file holds the custom domain.
 
 To update the page, replace `index.html` and keep the file name exactly as it is.
