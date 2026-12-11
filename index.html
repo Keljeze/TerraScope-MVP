@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>TerraScope Intelligence</title>
+<meta name="claude:search" content="A one-page product showcase for TerraScope Intelligence, a care-sector weather resilience service. Visitors switch between a single regional weather alert and a ranked view of care homes on a dot map, compare flood, heat and cold, and try an illustrative readiness example. Deep green landing-page style with a live-looking map, evidence figures, a four-step process and a pilot offer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE  product showcase for commissioners, providers and assessors: confident, plain, evidenced
+   IDEA   a weather-desk alert board: one regional warning versus a named, ranked list of homes
+   PICTURE the care-home estate as a dot field that switches from "one alert for everyone" to ranked priority
+   COLOUR deep green field (transit card), lime-white, coral for trouble, UKHSA amber only for the alert
+   TYPE   Inter Tight 700/800 + Inter
+   LAYOUT laptop: title across top, map 60% left with the ranked panel right; phone: title, map, panel, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1613);--ink:light-dark(#10201c,#e4eee9);--mute:light-dark(#4c5f59,#9fb3ab);--line:light-dark(#dbe5e0,#21332d);--soft:light-dark(#f1f6f3,#12211c);--g:#00463c;--g2:#0a5a4e;--lime:#e6f5c8;--coral:#ff6f59;--amber:#f5a623;--b0:#2e7a69;--b1:#a8d5b5;--b2:#ffc8b3;--b3:#ff6f59}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:19px}p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid currentColor;background:none;color:inherit;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.solid{background:var(--lime);color:var(--g);border-color:var(--lime)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--g);color:#fff}
+nav.top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,52px)}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px "Inter Tight",sans-serif;text-decoration:none;margin-right:auto}
+.logo span{font-weight:500;opacity:.75}
+nav.top .links{display:flex;gap:18px;flex-wrap:wrap}
+nav.top .links a{text-decoration:none;opacity:.85;font-size:15px}nav.top .links a:hover{opacity:1;text-decoration:underline}
+.hero h1{font-size:clamp(32px,4.6vw,54px);max-width:20ch}
+.hero .lede{font-size:clamp(16px,1.6vw,18px);max-width:62ch;margin-top:16px;color:#cfe3dc}
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);margin-top:clamp(24px,3vw,40px);align-items:stretch}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:26px}
+.seg{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:3px}
+.seg button{min-height:40px;padding:0 14px;border:0;border-radius:9px;background:none;color:#e5f1ec;font:600 14px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--lime);color:var(--g)}
+.mapbox{position:relative;background:linear-gradient(160deg,#0b5a4d,#033b33);border-radius:18px;border:1px solid rgba(255,255,255,.12);min-height:clamp(340px,42vw,520px);overflow:hidden}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.mapbox circle{transition:fill .6s ease,r .6s ease,opacity .6s ease}
+.mapbox text{font:500 12px Inter,sans-serif;fill:#d8ebe4;paint-order:stroke;stroke:#044237;stroke-width:4px}
+.alertcap{position:absolute;left:16px;top:16px;right:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:#fff}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font:600 13px Inter,sans-serif;white-space:nowrap}
+.pill.amber{background:var(--amber);color:#2b1a00}.pill.lime{background:var(--lime);color:var(--g)}
+.side{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:14px}
+.side h3{color:#fff;font-size:20px}
+.side .big{font:800 clamp(40px,5vw,60px)/1 "Inter Tight",sans-serif;color:var(--lime)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:14px;color:#d8ebe4}
+.bar .t{height:12px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}.bar .t i{display:block;height:100%;border-radius:6px;transition:width .6s ease}
+.bar b{text-align:right;font-variant-numeric:tabular-nums;color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:#cfe3dc}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.head{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px;border-left:1px solid rgba(255,255,255,.18);padding-left:clamp(16px,2.4vw,32px)}
+@media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}.figs{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.18);padding-top:18px}}
+.figs b{display:block;font:800 clamp(26px,3vw,34px)/1.1 "Inter Tight",sans-serif;color:var(--lime)}.figs span{font-size:14px;color:#cfe3dc}
+.note{font-size:13px;color:#a9c7bd;margin-top:12px}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero band">
+ <div class="wrap">
+  <nav class="top" aria-label="Main">
+   <a class="logo" href="#top" aria-label="TerraScope Intelligence home">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e6f5c8"/><path d="M7 19.5l9-7 9 7" fill="none" stroke="#00463c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 24.5c3-2 5.5-2 8 0s5 2 8 0 3.5-1.5 4-1.2" fill="none" stroke="#00463c" stroke-width="2.2" stroke-linecap="round"/><circle cx="23.5" cy="8.5" r="2.6" fill="#ff6f59"/></svg>
+    TerraScope <span>Intelligence</span></a>
+   <div class="links"><a href="#problem">The problem</a><a href="#how">How it works</a><a href="#pilot">Pilot</a><a href="#contact">Contact</a></div>
+   <a class="btn solid" href="#contact">Book a walkthrough</a>
+  </nav>
+  <div class="head"><div>
+  <h1 id="top">Weather alerts cover a whole region. TerraScope shows which care homes to check first.</h1>
+  <p class="lede">Flood, heat and cold risk joined to every registered care home, ranked by who lives there and how prepared each home is, with live warnings and a dated record of what was done.</p>
+  </div>
+  <div class="figs">
+   <div><b id="f-n">277</b><span>registered care homes in the pilot estate</span></div>
+   <div><b id="f-beds">8,779</b><span>registered beds covered</span></div>
+   <div><b>3</b><span>hazards ranked separately: flood, heat, cold</span></div>
+   <div><b>15 min</b><span>live flood warning and alert refresh</span></div>
+  </div>
+  </div>
+
+  <div class="ctrl">
+   <div class="seg" role="group" aria-label="View">
+    <button type="button" data-mode="alert" aria-pressed="false">Regional alert only</button>
+    <button type="button" data-mode="ts" aria-pressed="true">With TerraScope</button>
+   </div>
+   <div class="seg" role="group" aria-label="Hazard" id="hz">
+    <button type="button" data-hz="2" aria-pressed="true">Flood</button>
+    <button type="button" data-hz="3" aria-pressed="false">Heat</button>
+    <button type="button" data-hz="4" aria-pressed="false">Cold</button>
+   </div>
+  </div>
+
+  <div class="stage">
+   <div>
+    <div class="mapbox" id="mapbox"><svg id="map" role="img" aria-label="Care homes in the Lincolnshire pilot estate, coloured by priority"></svg><div class="alertcap" id="cap"></div></div>
+    <div class="legend" id="legend" style="margin-top:12px"></div>
+   </div>
+   <aside class="side" id="side" aria-live="polite"></aside>
+  </div>
+
+  <p class="note">Showcase view: locations are generalised to about 1 km and no home is named. Built on CQC, Environment Agency, Met Office and UKHSA open data.</p>
+ </div>
+</header>
+
+<style>
+.prob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.prob .lead{font-size:18px;margin-top:14px;max-width:56ch}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
+.stats b{display:block;font:800 clamp(30px,3.4vw,40px)/1.05 "Inter Tight",sans-serif;color:var(--g)}
+:root[data-theme=dark] .stats b{color:var(--b1)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stats b{color:var(--b1)}}
+.stats span{font-size:15px}.stats a{font-size:13px;color:var(--mute)}
+.units{background:var(--soft);border-radius:18px;padding:clamp(16px,2vw,24px)}
+.units .fig{position:relative;min-height:300px}.units svg{position:absolute;inset:0;width:100%;height:100%}
+.units p{font-size:15px;margin-top:12px}
+.duty{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:14px;margin-top:clamp(28px,3vw,44px)}
+.duty div{border-top:2px solid var(--g);padding-top:10px;font-size:15px}
+:root[data-theme=dark] .duty div{border-color:var(--b0)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .duty div{border-color:var(--b0)}}
+.duty b{display:block;font-family:"Inter Tight",sans-serif;font-size:16px}
+@media(max-width:860px){.prob{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="problem">
+ <div class="wrap">
+  <div class="prob">
+   <div>
+    <h2>Care settings carry the heaviest weather toll, with the least data and tooling.</h2>
+    <p class="lead">Flood risk is published for every address in England and health alerts are issued days ahead. None of it is joined to the buildings where dependent people live, so each provider checks home by home, by hand, and keeps no record.</p>
+    <div class="stats">
+     <div><b>677</b><span>of 1,504 heat-associated deaths in summer 2025 were in care homes</span><br><a href="https://www.gov.uk/government/statistics/heat-mortality-monitoring-report-england-2025/heat-mortality-monitoring-report-england-2025" target="_blank" rel="noopener">UKHSA</a></div>
+     <div><b>≈2×</b><span>risk of death in nursing homes on 25°C days compared with 16°C</span><br><a href="https://www.lshtm.ac.uk/newsevents/news/2026/health-care-home-residents-impacted-heatwaves" target="_blank" rel="noopener">LSHTM</a></div>
+     <div><b>2,544</b><span>cold-associated deaths in winter 2024 to 2025, rising most in care homes</span><br><a href="https://www.gov.uk/government/statistics/cold-mortality-monitoring-report-england-winter-2024-to-2025/cold-mortality-monitoring-report-winter-2024-to-2025" target="_blank" rel="noopener">UKHSA</a></div>
+     <div><b>6.3m</b><span>properties in areas at risk of flooding, about 8m by mid-century</span><br><a href="https://environmentagency.blog.gov.uk/2024/12/17/transforming-our-understanding-of-flood-and-coastal-erosion-risk-in-england" target="_blank" rel="noopener">Environment Agency</a></div>
+    </div>
+   </div>
+   <figure class="units" style="margin:0">
+    <div class="fig"><svg id="units" role="img" aria-label="1,504 squares, 677 highlighted for care homes"></svg></div>
+    <p><b>Every square is one heat-associated death in England, summer 2025.</b> The coral squares were care home residents: 45% of the total.</p>
+   </figure>
+  </div>
+  <div class="duty">
+   <div><b>The law</b>Regulation 12: providers assess and reduce risks to safety, premises included.</div>
+   <div><b>CQC</b>Adverse weather sits in Safe environments; the draft framework asks for continuity plans staff can use.</div>
+   <div><b>UKHSA</b>Weather-health alerts must reach staff, and commissioners audit how.</div>
+   <div><b>Councils</b>The Civil Contingencies Act asks them to advise providers on business continuity.</div>
+  </div>
+ </div>
+</section>
+
+<style>
+.how{background:var(--soft)}
+.route{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(26px,3vw,40px)}
+.route::before{content:"";position:absolute;left:6%;right:6%;top:23px;height:4px;border-radius:2px;background:var(--g)}
+.stn{position:relative;display:flex;flex-direction:column;gap:12px}
+.dot{width:50px;height:50px;border-radius:50%;background:var(--g);color:var(--lime);display:grid;place-items:center;font:800 18px "Inter Tight",sans-serif;border:4px solid var(--bg)}
+.stn p{font-size:15px}
+.mock{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;display:grid;gap:7px}
+.mock .r{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.mock .k{padding:2px 8px;border-radius:999px;font-weight:600;font-size:12px;white-space:nowrap}
+.chk{display:flex;gap:8px;align-items:center}.chk i{width:15px;height:15px;border-radius:4px;border:2px solid var(--g);flex:none}.chk i.on{background:var(--g)}
+@media(max-width:860px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.route::before{display:none}}
+@media(max-width:520px){.route{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band how" id="how">
+ <div class="wrap">
+  <h2>From a regional warning to a named list, then a record.</h2>
+  <p class="mute" style="margin-top:12px;max-width:62ch">Each home's priority combines three things: how exposed the site is, who lives there, and how prepared the home says it is. The method and data joins are TerraScope's own and are shown in full under a pilot agreement.</p>
+  <div class="route">
+   <div class="stn"><div class="dot">K</div><h3>Know</h3><p>Every site joined to official flood, heat and cold data.</p>
+    <div class="mock"><div class="r">River and sea<span class="k" style="background:#ffd9cc;color:#7a1d0f">High</span></div><div class="r">Surface water<span class="k" style="background:#dcefe2;color:#0f4a3d">Low</span></div><div class="r">Summer heat<span class="k" style="background:#eef3d6;color:#4a5200">Upper quarter</span></div></div></div>
+   <div class="stn"><div class="dot">P</div><h3>Prioritise</h3><p>Homes ranked worst first, with the reason on every row.</p>
+    <div class="mock"><div class="r"><span>1 · Nursing, 60 beds</span><span class="k" style="background:var(--b3);color:#3a0900">Very high</span></div><div class="r"><span>2 · Residential, 26 beds</span><span class="k" style="background:var(--b2);color:#5a1a08">High</span></div><div class="r"><span>3 · Nursing, 42 beds</span><span class="k" style="background:var(--b1);color:#0f3d32">Moderate</span></div></div></div>
+   <div class="stn"><div class="dot">A</div><h3>Act</h3><p>An alert or warning becomes a response list with checks to tick.</p>
+    <div class="mock"><div class="chk"><i class="on"></i>Access route checked</div><div class="chk"><i class="on"></i>Mutual-aid site confirmed</div><div class="chk"><i></i>Ground-floor residents identified</div></div></div>
+   <div class="stn"><div class="dot">E</div><h3>Evidence</h3><p>A dated pack for CQC, commissioners and boards.</p>
+    <div class="mock"><div class="r"><b>Resilience evidence pack</b></div><div class="r"><span>Readiness review</span><span>Recorded</span></div><div class="r"><span>Actions</span><span>4 of 5 done</span></div><div class="r"><span>Drill</span><span>Completed</span></div></div></div>
+  </div>
+  <p class="note mute" style="margin-top:14px;font-size:13px">Example rows are illustrative.</p>
+ </div>
+</section>
+
+<style>
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.qs{display:grid;gap:10px;margin-top:20px}
+.q{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px}
+.tog{flex:none;width:52px;height:30px;border-radius:15px;border:0;background:var(--line);position:relative;cursor:pointer}
+.tog::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.tog[aria-pressed=true]{background:var(--g)}.tog[aria-pressed=true]::after{left:25px}
+.dial{background:var(--g);color:#fff;border-radius:22px;padding:clamp(20px,3vw,34px)}
+.dial .fig{position:relative;min-height:230px}.dial svg{position:absolute;inset:0;width:100%;height:100%}
+.dial p{color:#cfe3dc;font-size:15px}
+@media(max-width:860px){.try{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+ <div class="wrap try">
+  <div>
+   <h2>Preparation lowers a home's priority. That is what providers keep up to date.</h2>
+   <p class="mute" style="margin-top:12px">Example: a 60-bed nursing home in a high flood-risk area. Answer as its manager would.</p>
+   <div class="qs" id="qs"></div>
+  </div>
+  <div class="dial">
+   <div class="fig"><svg id="dial" role="img" aria-label="Priority dial for the example home"></svg></div>
+   <p id="dialtxt"></p>
+   <p style="font-size:13px;margin-top:8px;color:#9fc0b5">Illustrative example only, not the scoring method.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.diff{background:var(--g);color:#fff}
+.pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.pair{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px}
+.pair b{display:block;font:800 44px/1 "Inter Tight",sans-serif;color:var(--lime)}
+.pair span{color:#cfe3dc;font-size:15px}
+@media(max-width:700px){.pairs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band diff">
+ <div class="wrap">
+  <h2 style="max-width:24ch">Each hazard points to different homes. One alert can't tell them apart.</h2>
+  <p style="margin-top:12px;color:#cfe3dc;max-width:62ch">Of the 30 highest-priority homes for each hazard in the pilot estate, few appear on more than one list.</p>
+  <div class="pairs" id="pairs"></div>
+ </div>
+</section>
+
+<style>
+.pilot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.buy{display:grid;gap:12px;margin-top:20px}
+.buy div{padding:14px 16px;border:1px solid var(--line);border-radius:12px}
+.buy b{font-family:"Inter Tight",sans-serif;font-size:17px}.buy span{display:block;font-size:15px;color:var(--mute)}
+.meas{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:20px}
+.meas div{background:var(--soft);border-radius:12px;padding:14px}
+.meas b{display:block;font:800 26px "Inter Tight",sans-serif;color:var(--coral)}.meas span{font-size:14px}
+@media(max-width:860px){.pilot{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="pilot">
+ <div class="wrap pilot">
+  <div>
+   <h2>Start with a paid pilot of 8 to 12 weeks.</h2>
+   <p class="mute" style="margin-top:12px">Your own homes, your own estate, with success measures agreed before it starts.</p>
+   <div class="buy">
+    <div><b>Care provider groups</b><span>10 to 100 homes. Evidence that continuity planning is credible, home by home.</span></div>
+    <div><b>Upper-tier councils</b><span>Assurance across every commissioned provider, and support for emergency planning duties.</span></div>
+    <div><b>Housing and NHS partners</b><span>The same multi-site view for supported housing and health estates, later.</span></div>
+   </div>
+  </div>
+  <div>
+   <h3 style="font-size:22px;margin-top:6px">What a pilot has to show</h3>
+   <div class="meas">
+    <div><b>95%</b><span>of sites matched to usable hazard data</span></div>
+    <div><b>50%</b><span>less time on the seasonal assessment</span></div>
+    <div><b>80%</b><span>of high-priority sites reviewed</span></div>
+    <div><b>30 days</b><span>to a subscription decision</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.cta{background:var(--g);color:#fff}
+.cta .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:20px}
+.mail{font:600 18px Inter,sans-serif;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.08);user-select:all;overflow-wrap:anywhere}
+footer{padding:22px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<section class="band cta" id="contact">
+ <div class="wrap">
+  <h2 style="max-width:22ch">See your own homes ranked, in a guided walkthrough.</h2>
+  <p style="margin-top:12px;color:#cfe3dc;max-width:60ch">The full working product, with live warnings, readiness reviews, drills and evidence packs, is shown in a live session with Kelvin Eimunjeze, founder.</p>
+  <div class="row"><span class="mail" id="mail">Kelvin.eimunjeze@terrascopeintelligence.co.uk</span><button class="btn" type="button" id="copy">Copy email address</button><a class="btn solid" href="mailto:Kelvin.eimunjeze@terrascopeintelligence.co.uk?subject=TerraScope%20walkthrough">Email to book</a></div>
+ </div>
+</section>
+<footer><div class="wrap"><span>© 2026 TerraScope Intelligence. All rights reserved.</span><span>Prototype showcase. The scoring method, data joins and software are proprietary and are not published on this page.</span><span>Contains public sector information licensed under the Open Government Licence v3.0.</span></div></footer>
+
+<script type="application/json" id="d">{"pts":[[53.32,0.14,0,0,1],[53.26,0.17,0,0,1],[53.26,0.27,0,0,0],[53.26,0.18,0,0,1],[53.27,0.19,0,0,1],[53.24,0.25,1,0,0],[53.26,0.18,0,0,1],[53.26,0.17,0,0,1],[52.98,-0.01,1,0,1],[52.96,-0.03,1,0,1],[52.97,-0.04,1,1,1],[52.98,-0.04,1,1,1],[52.96,-0.03,0,1,1],[52.95,-0.04,1,0,1],[52.94,-0.06,1,0,1],[52.98,-0.01,1,0,1],[52.98,-0.02,0,0,1],[52.98,-0.05,1,0,1],[52.95,-0.05,1,0,1],[52.98,-0.04,1,0,1],[52.98,-0.02,1,1,1],[52.97,0.0,1,0,1],[53.04,0.13,1,0,1],[52.98,-0.01,1,1,1],[52.98,-0.04,1,1,1],[52.93,-0.06,1,0,1],[52.98,-0.02,1,1,1],[52.93,-0.06,1,1,1],[52.76,-0.37,0,2,2],[52.77,-0.37,1,1,1],[52.77,-0.38,0,1,1],[52.77,-0.38,0,2,2],[52.84,-0.37,0,1,1],[52.77,-0.39,0,2,2],[52.68,-0.17,0,1,1],[53.34,-0.4,0,0,1],[53.24,-0.43,0,0,1],[53.38,-0.77,1,1,1],[53.42,-0.79,0,1,1],[53.39,-0.76,0,1,1],[53.39,-0.77,0,0,1],[53.44,-0.81,1,1,1],[53.48,-0.66,0,1,1],[53.35,-0.69,0,1,1],[53.39,-0.77,0,0,1],[53.39,-0.77,0,0,1],[53.48,-0.69,0,0,1],[53.4,-0.76,0,1,1],[53.41,-0.78,1,1,1],[53.39,-0.76,0,0,1],[53.37,-0.76,0,0,1],[53.41,-0.78,0,0,1],[53.5,-0.67,0,0,1],[53.4,-0.77,0,0,1],[52.9,-0.65,0,0,1],[52.92,-0.64,0,0,1],[52.92,-0.67,0,0,1],[52.92,-0.63,0,1,2],[52.93,-0.64,0,0,1],[52.91,-0.64,0,0,1],[52.91,-0.63,0,0,1],[52.81,-0.62,0,0,1],[52.92,-0.66,0,1,1],[52.92,-0.64,0,0,1],[52.91,-0.66,0,1,1],[52.92,-0.62,1,1,2],[52.91,-0.65,0,1,1],[53.56,-0.29,0,0,1],[53.49,-0.01,0,0,1],[52.8,0.02,1,1,1],[52.81,0.01,1,1,1],[52.8,0.01,1,1,1],[53.21,-0.12,0,0,1],[53.25,-0.01,0,0,1],[53.21,-0.11,0,0,1],[53.23,-0.11,0,0,1],[53.21,-0.13,0,0,1],[53.22,-0.54,3,0,1],[53.21,-0.55,1,1,1],[53.22,-0.48,0,0,1],[53.21,-0.55,1,0,1],[53.13,-0.64,0,1,1],[53.21,-0.46,0,0,1],[53.21,-0.54,0,0,1],[53.08,-0.27,0,1,1],[53.21,-0.33,1,0,1],[53.11,-0.18,1,1,1],[53.2,-0.55,0,0,1],[53.08,-0.63,0,1,1],[53.08,-0.63,0,1,1],[53.24,-0.51,0,1,1],[53.22,-0.54,0,0,1],[53.22,-0.52,0,0,1],[53.24,-0.53,0,1,1],[53.25,-0.51,0,1,2],[53.18,-0.61,0,1,1],[53.19,-0.6,0,1,1],[53.2,-0.69,1,0,1],[53.22,-0.54,0,1,1],[53.21,-0.58,1,1,1],[53.24,-0.53,0,1,1],[53.29,-0.66,0,1,2],[53.2,-0.55,0,1,1],[53.11,-0.52,0,1,1],[53.22,-0.54,0,1,1],[53.06,-0.4,0,1,1],[53.22,-0.55,0,0,1],[53.12,-0.32,0,1,1],[53.22,-0.54,0,0,1],[53.18,-0.59,0,1,0],[53.2,-0.25,0,0,1],[53.18,-0.61,0,0,1],[53.06,-0.4,0,1,1],[53.18,-0.58,0,1,1],[53.21,-0.56,0,0,1],[53.25,-0.53,0,0,2],[53.21,-0.58,1,0,1],[53.2,-0.58,1,0,1],[53.23,-0.55,0,0,1],[53.23,-0.56,0,0,1],[53.25,-0.54,0,0,2],[53.22,-0.6,0,0,1],[53.28,-0.45,0,0,1],[53.17,-0.54,0,0,1],[53.17,-0.54,0,0,1],[53.22,-0.59,0,0,1],[53.19,-0.58,1,0,0],[53.21,-0.58,0,0,1],[53.25,-0.54,0,0,2],[53.24,-0.56,0,1,2],[53.25,-0.6,2,0,1],[53.1,-0.43,2,0,1],[53.1,-0.43,2,0,1],[53.17,-0.41,0,0,1],[53.1,-0.43,2,0,1],[53.1,-0.43,2,0,1],[53.18,-0.61,0,0,1],[53.24,-0.62,0,0,1],[53.14,-0.41,1,1,1],[53.21,-0.33,1,0,1],[53.21,-0.33,0,0,1],[53.1,-0.43,2,0,1],[53.25,-0.51,0,0,1],[53.21,-0.33,0,0,1],[53.1,-0.43,2,0,1],[53.21,-0.57,0,0,1],[53.06,-0.4,0,1,1],[53.22,-0.48,0,0,1],[53.18,-0.62,0,0,1],[53.1,-0.17,0,1,1],[53.12,-0.68,0,0,1],[53.07,-0.56,0,1,1],[53.08,-0.56,0,1,1],[53.23,-0.55,0,0,1],[53.23,-0.61,0,1,2],[53.24,-0.46,0,0,1],[53.27,-0.65,0,0,1],[53.2,-0.49,0,1,1],[53.08,-0.28,0,1,1],[53.37,-0.01,0,0,1],[53.41,-0.02,0,0,1],[53.36,0.01,3,0,1],[53.37,-0.0,0,0,1],[53.37,-0.02,0,0,1],[53.37,0.01,3,0,1],[53.37,0.0,2,0,1],[53.37,0.0,0,0,1],[53.37,0.0,0,0,1],[53.36,0.01,0,0,1],[53.38,0.01,0,0,1],[53.37,0.01,0,0,1],[53.38,-0.01,0,0,1],[53.38,-0.01,0,0,1],[53.39,0.21,3,0,0],[53.34,0.25,1,0,0],[53.34,0.26,1,0,0],[53.34,0.27,1,0,0],[53.31,0.28,1,0,0],[53.34,0.26,1,0,0],[53.32,0.28,3,0,0],[53.34,0.26,1,0,0],[53.34,0.25,1,0,0],[53.31,0.28,1,0,0],[53.32,0.28,2,0,0],[53.34,0.25,1,0,0],[53.34,0.24,3,0,0],[53.5,-0.31,0,0,1],[53.39,-0.34,0,0,1],[53.5,-0.31,0,0,1],[53.49,-0.35,0,1,1],[53.39,-0.33,1,0,1],[53.39,-0.33,1,0,1],[53.23,-0.34,0,0,1],[53.32,-0.74,1,0,1],[53.19,0.16,0,0,1],[52.99,-0.76,3,1,1],[53.19,-0.73,3,0,1],[53.09,0.01,0,0,1],[52.68,-0.32,0,1,1],[52.68,-0.29,0,2,2],[52.68,-0.32,0,1,1],[52.67,-0.3,0,1,1],[52.67,-0.29,0,1,1],[52.67,-0.31,0,1,1],[53.16,0.32,1,0,0],[53.14,0.34,1,0,0],[53.23,0.29,1,0,0],[53.23,0.34,3,0,0],[53.13,0.34,0,0,0],[53.14,0.34,1,0,0],[53.13,0.34,0,0,0],[53.17,0.35,2,0,0],[53.15,0.35,1,0,0],[53.13,0.34,0,0,0],[53.13,0.34,1,0,0],[53.11,0.24,0,0,1],[53.14,0.34,1,0,0],[53.0,-0.4,0,1,1],[52.98,-0.45,0,1,1],[53.04,-0.38,0,1,1],[53.04,-0.38,0,1,1],[52.89,-0.41,0,1,1],[53.01,-0.41,0,1,1],[52.98,-0.29,0,1,1],[53.0,-0.41,0,1,1],[53.04,-0.43,0,1,1],[53.0,-0.41,0,1,1],[52.99,-0.42,0,1,1],[53.01,-0.33,0,1,1],[52.98,-0.31,0,1,1],[52.89,-0.34,1,1,1],[52.8,-0.06,2,1,1],[52.76,-0.17,0,2,1],[52.87,-0.13,0,1,1],[52.78,0.01,1,2,1],[52.82,-0.15,2,1,1],[52.8,0.06,1,1,1],[52.78,-0.17,0,2,1],[52.79,-0.15,2,1,1],[52.77,-0.17,2,1,1],[52.8,0.07,0,1,1],[52.9,-0.21,0,1,1],[52.87,-0.16,0,1,1],[52.79,-0.14,2,1,1],[52.82,0.0,1,1,1],[52.8,0.01,1,1,1],[52.78,0.13,0,1,1],[52.8,0.02,1,1,1],[52.77,0.18,1,1,1],[52.79,-0.16,2,1,1],[52.88,-0.18,0,0,1],[52.78,-0.15,2,1,1],[52.78,-0.14,2,1,1],[52.78,-0.17,2,1,1],[52.88,-0.18,0,1,1],[52.79,0.12,1,1,1],[52.79,-0.16,2,1,1],[53.17,0.1,0,0,1],[53.17,0.09,0,0,1],[53.18,0.09,0,0,1],[53.16,0.08,0,0,1],[53.14,-0.01,0,0,1],[53.15,0.04,0,0,1],[53.17,0.09,0,0,1],[53.16,0.08,0,0,1],[53.17,0.12,0,0,1],[53.16,0.08,0,0,1],[52.71,-0.4,0,1,1],[52.66,-0.46,3,1,1],[52.66,-0.47,0,1,1],[52.65,-0.47,0,1,1],[52.66,-0.38,0,1,1],[53.31,0.28,2,0,0],[53.32,0.15,0,0,1],[53.15,-0.2,0,0,1],[53.15,-0.21,0,1,1],[53.15,-0.21,0,1,1]],"ov":{"fh":5,"hc":9,"fc":1},"towns":[["Boston",52.97,-0.026],["Gainsborough",53.412,-0.75],["Grantham",52.907,-0.643],["Lincoln",53.184,-0.509],["Louth",53.371,-0.001],["Mablethorpe",53.335,0.26],["Skegness",53.152,0.329],["Sleaford",52.991,-0.384],["Spalding",52.807,-0.079],["Stamford",52.667,-0.437]],"n":277,"beds":8779,"nursing":68}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('d').textContent);
+const P=D.pts, NAMES=['Low','Moderate','High','Very high'], COL=['var(--b0)','var(--b1)','var(--b2)','var(--b3)'], R=[2.6,3.4,5,6.4];
+const HZN={2:'flood',3:'heat',4:'cold'};
+let mode='ts', hz=2;
+const $=id=>document.getElementById(id);
+$('f-n').textContent=D.n.toLocaleString('en-GB');$('f-beds').textContent=D.beds.toLocaleString('en-GB');
+
+const map=$('map'), la=P.map(p=>p[0]), lo=P.map(p=>p[1]);
+const B={a:Math.min(...la),b:Math.max(...la),c:Math.min(...lo),d:Math.max(...lo)};
+function drawMap(){
+ const W=map.clientWidth,H=map.clientHeight,top=W<520?70:58,pad=22,k=Math.cos((B.a+B.b)/2*Math.PI/180);
+ const sc=Math.min((W-2*pad)/((B.d-B.c)*k),(H-top-pad)/(B.b-B.a));
+ const ox=(W-(B.d-B.c)*k*sc)/2, oy=top+(H-top-pad-(B.b-B.a)*sc)/2;
+ const X=l=>ox+(l-B.c)*k*sc, Y=l=>oy+(B.b-l)*sc;
+ const order=P.map((p,i)=>i).sort((i,j)=>(P[i][hz]??-1)-(P[j][hz]??-1));
+ const dots=order.map(i=>{const p=P[i];return `<circle cx="${X(p[1]).toFixed(1)}" cy="${Y(p[0]).toFixed(1)}" data-b="${p[2]},${p[3]},${p[4]}"></circle>`}).join('');
+ const labs=W<520?D.towns.filter(t=>['Lincoln','Boston','Skegness','Grantham'].includes(t[0])):D.towns;
+ const tl=labs.map(t=>`<text x="${(X(t[2])+9).toFixed(1)}" y="${(Y(t[1])-9).toFixed(1)}">${t[0]}</text>`).join('');
+ map.innerHTML=`<g id="dots">${dots}</g><g>${tl}</g>`;paint();
+}
+function paint(){
+ for(const c of map.querySelectorAll('circle')){
+  const b=+c.dataset.b.split(',')[hz-2];
+  if(mode==='alert'){c.setAttribute('r',3.4);c.style.fill='var(--amber)';c.style.opacity=.9}
+  else{c.setAttribute('r',R[b]);c.style.fill=COL[b];c.style.opacity=b===0?.75:1}
+ }
+ const cnt=[0,0,0,0];P.forEach(p=>cnt[p[hz]]++);
+ const max=Math.max(...cnt),need=cnt[2]+cnt[3],name=HZN[hz];
+ const alertName={2:'Flood alert',3:'Amber Heat-Health Alert',4:'Amber Cold-Health Alert'}[hz];
+ $('cap').innerHTML=mode==='alert'?`<span class="pill amber">${alertName}</span><span>One message for every home in the region</span>`:`<span class="pill lime">${need} homes to review first</span><span>Ranked for ${name}</span>`;
+ $('legend').innerHTML=mode==='alert'?`<span><i style="background:var(--amber)"></i>Every home receives the same alert</span>`:NAMES.map((n,i)=>`<span><i style="background:${COL[i]}"></i>${n}</span>`).join('');
+ $('side').innerHTML=mode==='alert'
+  ?`<h3>What a care leader gets today</h3><div class="big">${D.n}</div><p style="color:#cfe3dc">homes under one ${name} alert, in no order. Someone opens the flood map, types in each postcode and writes down the answer, with no way to compare homes and no record kept.</p><button class="btn solid" type="button" data-go="ts">Show the ranked view</button>`
+  :`<h3>Homes by ${name} priority</h3><div class="big">${need}</div><p style="color:#cfe3dc">${need===1?'home needs':'homes need'} review first in this estate. Each has its reason, its readiness record and its actions.</p><div class="bars">${[3,2,1,0].map(i=>`<div class="bar"><span>${NAMES[i]}</span><div class="t"><i style="width:${(cnt[i]/max*100).toFixed(1)}%;background:${COL[i]}"></i></div><b>${cnt[i]}</b></div>`).join('')}</div>`;
+}
+const ro=new ResizeObserver(drawMap);ro.observe(map);
+document.addEventListener('click',e=>{
+ const m=e.target.closest('[data-mode],[data-go]');if(m){mode=m.dataset.mode||m.dataset.go;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));paint();return}
+ const h=e.target.closest('[data-hz]');if(h){hz=+h.dataset.hz;document.querySelectorAll('[data-hz]').forEach(b=>b.setAttribute('aria-pressed',b===h));drawMap()}
+});
+
+const us=$('units');
+function drawUnits(){
+ const W=us.clientWidth,H=us.clientHeight,N=1504,hit=677;
+ let cols=Math.ceil(Math.sqrt(N*W/H)),rows=Math.ceil(N/cols),c=Math.min(W/cols,H/rows),g=c*.18;
+ let s='';for(let i=0;i<N;i++){const x=(i%cols)*c,y=Math.floor(i/cols)*c;s+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(c-g).toFixed(1)}" height="${(c-g).toFixed(1)}" rx="${(c*.15).toFixed(1)}" fill="${i<hit?'var(--coral)':'var(--line)'}"/>`}
+ us.innerHTML=s;
+}
+const ru=new ResizeObserver(drawUnits);ru.observe(us);
+
+const Q=[['Business continuity plan reviewed this year',0],['Flood plan covers evacuation and access routes',0],['Backup power tested',0],['Mutual-aid site agreed',0]];
+const qs=$('qs'),dial=$('dial');
+function renderQ(){qs.innerHTML=Q.map((q,i)=>`<div class="q"><span>${q[0]}</span><button class="tog" type="button" data-q="${i}" aria-pressed="${!!q[1]}" aria-label="${q[0]}"></button></div>`).join('');drawDial()}
+function drawDial(){
+ const yes=Q.filter(q=>q[1]).length, v=[92,86,79,72,64][yes], b=v>=80?3:v>=62?2:v>=42?1:0;
+ const W=dial.clientWidth,H=dial.clientHeight,cx=W/2,cy=H*.86,r=Math.min(W/2-14,H*.78);
+ const pt=t=>{const a=Math.PI*(1-t);return [cx+r*Math.cos(a),cy-r*Math.sin(a)]};
+ const arc=(t0,t1,c)=>{const [x0,y0]=pt(t0),[x1,y1]=pt(t1);return `<path d="M${x0} ${y0}A${r} ${r} 0 0 1 ${x1} ${y1}" stroke="${c}" stroke-width="14" fill="none"/>`};
+ const [nx,ny]=pt(v/100);
+ dial.innerHTML=arc(0,.42,'var(--b0)')+arc(.42,.62,'var(--b1)')+arc(.62,.8,'var(--b2)')+arc(.8,1,'var(--b3)')+`<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="8" fill="#fff"/><text x="${cx}" y="${cy-r*.38}" text-anchor="middle" fill="#fff" style="font:800 ${Math.min(56,r*.42)}px 'Inter Tight',sans-serif">${NAMES[b]}</text>`;
+ $('dialtxt').textContent=yes===4?'All four in place: this home drops out of the urgent band, and the record shows why.':`${4-yes} gap${4-yes===1?'':'s'} in preparation keep this home ${b>=2?'near the top of the list':'on the review list'}.`;
+}
+const rd=new ResizeObserver(drawDial);rd.observe(dial);
+qs.addEventListener('click',e=>{const t=e.target.closest('[data-q]');if(!t)return;Q[t.dataset.q][1]=Q[t.dataset.q][1]?0:1;renderQ()});
+renderQ();
+
+$('pairs').innerHTML=[['Flood and heat',D.ov.fh],['Heat and cold',D.ov.hc],['Flood and cold',D.ov.fc]].map(([l,n])=>`<div class="pair"><b>${n} of 30</b><span>homes are on both the ${l.toLowerCase()} lists</span></div>`).join('');
+
+$('copy').addEventListener('click',async e=>{const t=$('mail').textContent;try{await navigator.clipboard.writeText(t);e.target.textContent='Copied'}catch(_){const r=document.createRange();r.selectNodeContents($('mail'));const s=getSelection();s.removeAllRanges();s.addRange(r);e.target.textContent='Selected: press Ctrl+C'}});
+}
+</script>
+</body>
+</html>
