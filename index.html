@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>TerraScope Intelligence</title>
-<meta name="claude:search" content="A one-page product showcase for TerraScope Intelligence, a care-sector weather resilience service. Visitors switch between a single regional weather alert and a ranked view of care homes on a dot map, compare flood, heat and cold, and try an illustrative readiness example. Deep green landing-page style with a live-looking map, evidence figures, a four-step process and a pilot offer.">
+<meta name="claude:search" content="A one-page site for TerraScope Intelligence, a weather resilience service for care home providers. Visitors switch between a single regional weather alert and a ranked view of care homes on a dot map, compare flood, heat and cold, read a before-and-after of the team workload, try an illustrative readiness example, and see the pilot offer and common questions. Deep green landing-page style with a contact call to action.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* VOICE  product showcase for commissioners, providers and assessors: confident, plain, evidenced
+/* VOICE  sales page for care provider leaders: plain, practical, evidenced, no hype
    IDEA   a weather-desk alert board: one regional warning versus a named, ranked list of homes
    PICTURE the care-home estate as a dot field that switches from "one alert for everyone" to ranked priority
    COLOUR deep green field (transit card), lime-white, coral for trouble, UKHSA amber only for the alert
@@ -63,6 +63,8 @@ nav.top .links a{text-decoration:none;opacity:.85;font-size:15px}nav.top .links 
 .bar b{text-align:right;font-variant-numeric:tabular-nums;color:#fff}
 .legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:#cfe3dc}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .head{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.season{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:15px;color:#cfe3dc;margin-bottom:18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px;border-left:1px solid rgba(255,255,255,.18);padding-left:clamp(16px,2.4vw,32px)}
 @media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}.figs{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.18);padding-top:18px}}
 .figs b{display:block;font:800 clamp(26px,3vw,34px)/1.1 "Inter Tight",sans-serif;color:var(--lime)}.figs span{font-size:14px;color:#cfe3dc}
@@ -75,18 +77,20 @@ nav.top .links a{text-decoration:none;opacity:.85;font-size:15px}nav.top .links 
    <a class="logo" href="#top" aria-label="TerraScope Intelligence home">
     <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e6f5c8"/><path d="M7 19.5l9-7 9 7" fill="none" stroke="#00463c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 24.5c3-2 5.5-2 8 0s5 2 8 0 3.5-1.5 4-1.2" fill="none" stroke="#00463c" stroke-width="2.2" stroke-linecap="round"/><circle cx="23.5" cy="8.5" r="2.6" fill="#ff6f59"/></svg>
     TerraScope <span>Intelligence</span></a>
-   <div class="links"><a href="#problem">The problem</a><a href="#how">How it works</a><a href="#pilot">Pilot</a><a href="#contact">Contact</a></div>
+   <div class="links"><a href="#change">What changes</a><a href="#how">How it works</a><a href="#pilot">Pilot</a><a href="#faq">Questions</a></div>
    <a class="btn solid" href="#contact">Book a walkthrough</a>
   </nav>
   <div class="head"><div>
-  <h1 id="top">Weather alerts cover a whole region. TerraScope shows which care homes to check first.</h1>
-  <p class="lede">Flood, heat and cold risk joined to every registered care home, ranked by who lives there and how prepared each home is, with live warnings and a dated record of what was done.</p>
+  <p class="season"><span class="pill amber">Cold-Health alert season</span>Runs until 31 March. One alert covers every home in your region.</p>
+  <h1 id="top">Know which of your care homes to check before the next weather alert.</h1>
+  <p class="lede">TerraScope joins official flood, heat and cold data to each of your homes, ranks them by who lives there and how prepared each one is, and keeps a dated record your team can show CQC.</p>
+  <div class="acts"><a class="btn solid" href="#contact">Book a 20-minute walkthrough</a><a class="btn" href="#change">See what changes for your team</a></div>
   </div>
   <div class="figs">
    <div><b id="f-n">277</b><span>registered care homes in the pilot estate</span></div>
    <div><b id="f-beds">8,779</b><span>registered beds covered</span></div>
-   <div><b>3</b><span>hazards ranked separately: flood, heat, cold</span></div>
    <div><b>15 min</b><span>live flood warning and alert refresh</span></div>
+   <div><b>No</b><span>resident or personal data needed</span></div>
   </div>
   </div>
 
@@ -110,9 +114,34 @@ nav.top .links a{text-decoration:none;opacity:.85;font-size:15px}nav.top .links 
    <aside class="side" id="side" aria-live="polite"></aside>
   </div>
 
-  <p class="note">Showcase view: locations are generalised to about 1 km and no home is named. Built on CQC, Environment Agency, Met Office and UKHSA open data.</p>
+  <p class="note">This is our pilot estate: every registered care home in Lincolnshire, with locations generalised to about 1 km and no home named. Your own homes are ranked the same way, anywhere in England.</p>
  </div>
 </header>
+
+<style>
+.chg{display:grid;gap:0;margin-top:clamp(22px,3vw,36px);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.chg .row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.chg .row:first-child{border-top:0}
+.chg .row>*{padding:16px 18px;font-size:15px}
+.chg .hd>*{font:700 15px "Inter Tight",sans-serif;background:var(--soft)}
+.chg .hd .ts{background:var(--g);color:var(--lime)}
+.chg .qq{font-weight:600}
+.chg .now{color:var(--mute)}
+.chg .new{background:color-mix(in srgb,var(--b1) 22%,var(--bg))}
+@media(max-width:700px){.chg .row{grid-template-columns:minmax(0,1fr)}.chg .hd{display:none}.chg .row>*{padding:6px 16px}.chg .qq{padding-top:14px}.chg .now::before{content:"Today: ";font-weight:600}.chg .new{padding-bottom:14px}.chg .new::before{content:"With TerraScope: ";font-weight:600}}
+</style>
+<section class="band" id="change">
+ <div class="wrap">
+  <h2 style="max-width:26ch">Less checking by hand, a clear order of work, and a record for every home.</h2>
+  <div class="chg" role="table" aria-label="Today compared with TerraScope">
+   <div class="row hd" role="row"><span role="columnheader">The question</span><span role="columnheader">Today</span><span class="ts" role="columnheader">With TerraScope</span></div>
+   <div class="row" role="row"><span class="qq" role="cell">Which homes are exposed?</span><span class="now" role="cell">Someone types each postcode into the flood map and writes the answer down.</span><span class="new" role="cell">Every home already matched to flood, heat and cold risk, with the source and date.</span></div>
+   <div class="row" role="row"><span class="qq" role="cell">An alert lands. Where first?</span><span class="now" role="cell">One regional alert, no order. Managers decide on instinct.</span><span class="new" role="cell">A ranked list of named homes, most dependent residents and biggest gaps first.</span></div>
+   <div class="row" role="row"><span class="qq" role="cell">Is each home ready?</span><span class="now" role="cell">Plans sit in folders. Nobody can see across the group.</span><span class="new" role="cell">A short readiness review per home, with open actions, owners and due dates.</span></div>
+   <div class="row" role="row"><span class="qq" role="cell">What did we do about it?</span><span class="now" role="cell">Emails and memory, rebuilt before an inspection.</span><span class="new" role="cell">A dated evidence pack per home: hazards, reviews, actions and drills.</span></div>
+  </div>
+ </div>
+</section>
 
 <style>
 .prob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -121,7 +150,7 @@ nav.top .links a{text-decoration:none;opacity:.85;font-size:15px}nav.top .links 
 .stats b{display:block;font:800 clamp(30px,3.4vw,40px)/1.05 "Inter Tight",sans-serif;color:var(--g)}
 :root[data-theme=dark] .stats b{color:var(--b1)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stats b{color:var(--b1)}}
 .stats span{font-size:15px}.stats a{font-size:13px;color:var(--mute)}
-.units{background:var(--soft);border-radius:18px;padding:clamp(16px,2vw,24px)}
+.units{background:var(--bg);border-radius:18px;padding:clamp(16px,2vw,24px)}
 .units .fig{position:relative;min-height:300px}.units svg{position:absolute;inset:0;width:100%;height:100%}
 .units p{font-size:15px;margin-top:12px}
 .duty{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:14px;margin-top:clamp(28px,3vw,44px)}
@@ -130,12 +159,12 @@ nav.top .links a{text-decoration:none;opacity:.85;font-size:15px}nav.top .links 
 .duty b{display:block;font-family:"Inter Tight",sans-serif;font-size:16px}
 @media(max-width:860px){.prob{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="problem">
+<section class="band" id="problem" style="background:var(--soft)">
  <div class="wrap">
   <div class="prob">
    <div>
-    <h2>Care settings carry the heaviest weather toll, with the least data and tooling.</h2>
-    <p class="lead">Flood risk is published for every address in England and health alerts are issued days ahead. None of it is joined to the buildings where dependent people live, so each provider checks home by home, by hand, and keeps no record.</p>
+    <h2>Why it matters this winter and next summer.</h2>
+    <p class="lead">Care homes carry more of the weather toll than any other setting. Flood risk is published for every address and alerts come days ahead, but none of it is joined to your homes, so the checking falls on your managers.</p>
     <div class="stats">
      <div><b>677</b><span>of 1,504 heat-associated deaths in summer 2025 were in care homes</span><br><a href="https://www.gov.uk/government/statistics/heat-mortality-monitoring-report-england-2025/heat-mortality-monitoring-report-england-2025" target="_blank" rel="noopener">UKHSA</a></div>
      <div><b>≈2×</b><span>risk of death in nursing homes on 25°C days compared with 16°C</span><br><a href="https://www.lshtm.ac.uk/newsevents/news/2026/health-care-home-residents-impacted-heatwaves" target="_blank" rel="noopener">LSHTM</a></div>
@@ -149,10 +178,10 @@ nav.top .links a{text-decoration:none;opacity:.85;font-size:15px}nav.top .links 
    </figure>
   </div>
   <div class="duty">
-   <div><b>The law</b>Regulation 12: providers assess and reduce risks to safety, premises included.</div>
-   <div><b>CQC</b>Adverse weather sits in Safe environments; the draft framework asks for continuity plans staff can use.</div>
-   <div><b>UKHSA</b>Weather-health alerts must reach staff, and commissioners audit how.</div>
-   <div><b>Councils</b>The Civil Contingencies Act asks them to advise providers on business continuity.</div>
+   <div><b>Regulation 12</b>You must assess and reduce risks to residents' safety, premises included.</div>
+   <div><b>CQC today</b>Heatwaves and flooding are named under the Safe environments quality statement.</div>
+   <div><b>CQC draft framework</b>Asks for continuity plans for adverse weather that staff know how to put into practice.</div>
+   <div><b>UKHSA alerts</b>Heat and cold alerts should reach staff on shift, and commissioners check how.</div>
   </div>
  </div>
 </section>
@@ -245,22 +274,46 @@ nav.top .links a{text-decoration:none;opacity:.85;font-size:15px}nav.top .links 
 <section class="band" id="pilot">
  <div class="wrap pilot">
   <div>
-   <h2>Start with a paid pilot of 8 to 12 weeks.</h2>
-   <p class="mute" style="margin-top:12px">Your own homes, your own estate, with success measures agreed before it starts.</p>
+   <h2>Start with a pilot on your own homes, 8 to 12 weeks.</h2>
+   <p class="mute" style="margin-top:12px">£6,000 to £12,000 depending on the number of homes, with success measures agreed before it starts and a subscription decision at the end.</p>
    <div class="buy">
-    <div><b>Care provider groups</b><span>10 to 100 homes. Evidence that continuity planning is credible, home by home.</span></div>
-    <div><b>Upper-tier councils</b><span>Assurance across every commissioned provider, and support for emergency planning duties.</span></div>
-    <div><b>Housing and NHS partners</b><span>The same multi-site view for supported housing and health estates, later.</span></div>
+    <div><b>What we need from you</b><span>A list of your homes, one named lead, and a short readiness review with each home's manager. No resident or staff records.</span></div>
+    <div><b>What you get</b><span>Every home matched to flood, heat and cold risk; a ranked review list; live warnings with response checklists; an evidence pack per home; a board summary.</span></div>
+    <div><b>After the pilot</b><span>Keep the service per home per year, or stop. The evidence packs are yours either way.</span></div>
    </div>
   </div>
   <div>
-   <h3 style="font-size:22px;margin-top:6px">What a pilot has to show</h3>
+   <h3 style="font-size:22px;margin-top:6px">What the pilot has to prove</h3>
    <div class="meas">
-    <div><b>95%</b><span>of sites matched to usable hazard data</span></div>
+    <div><b>95%</b><span>of your homes matched to usable hazard data</span></div>
     <div><b>50%</b><span>less time on the seasonal assessment</span></div>
-    <div><b>80%</b><span>of high-priority sites reviewed</span></div>
-    <div><b>30 days</b><span>to a subscription decision</span></div>
+    <div><b>80%</b><span>of high-priority homes reviewed</span></div>
+    <div><b>30 days</b><span>to a yes or no on continuing</span></div>
    </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.faq{background:var(--soft)}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.qa details{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 16px}
+.qa summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font:600 16px "Inter Tight",sans-serif;list-style:none}
+.qa summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--mute)}
+.qa details[open] summary::after{content:"−"}
+.qa p{padding-bottom:16px;font-size:15px}
+@media(max-width:760px){.qa{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band faq" id="faq">
+ <div class="wrap">
+  <h2>Questions providers ask</h2>
+  <div class="qa">
+   <details open><summary>Do you need resident or staff data?</summary><p>No. Everything runs on your home addresses and public data from CQC, the Environment Agency, the Met Office and UKHSA. Readiness answers are about the building and the plan, not people.</p></details>
+   <details open><summary>How much of my managers' time does it take?</summary><p>A short readiness review per home at the start, then updates when something changes. The checking by hand it replaces is the bigger saving.</p></details>
+   <details><summary>Does it replace our business continuity plan?</summary><p>No. It shows which homes' plans to check first, tracks the gaps, and records what was done, so your plans are used rather than filed.</p></details>
+   <details><summary>Does it work outside Lincolnshire?</summary><p>Yes. The data sources cover every registered care home in England. Lincolnshire is where it was built and tested.</p></details>
+   <details><summary>How accurate is the ranking?</summary><p>It uses official flood, heat and cold data and orders homes for review; it does not predict that a building will flood. The pilot tests it against your own knowledge of your homes, and the method is open to you under the pilot agreement.</p></details>
+   <details><summary>What happens during a live alert?</summary><p>Flood warnings and UKHSA alerts are checked every 15 minutes. The homes affected appear as a response list with checks to tick, and the response is saved to each home's record.</p></details>
   </div>
  </div>
 </section>
@@ -274,9 +327,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </style>
 <section class="band cta" id="contact">
  <div class="wrap">
-  <h2 style="max-width:22ch">See your own homes ranked, in a guided walkthrough.</h2>
-  <p style="margin-top:12px;color:#cfe3dc;max-width:60ch">The full working product, with live warnings, readiness reviews, drills and evidence packs, is shown in a live session with Kelvin Eimunjeze, founder.</p>
-  <div class="row"><span class="mail" id="mail">Kelvin.eimunjeze@terrascopeintelligence.co.uk</span><button class="btn" type="button" id="copy">Copy email address</button><a class="btn solid" href="mailto:Kelvin.eimunjeze@terrascopeintelligence.co.uk?subject=TerraScope%20walkthrough">Email to book</a></div>
+  <h2 style="max-width:22ch">See your own homes ranked in a 20-minute walkthrough.</h2>
+  <p style="margin-top:12px;color:#cfe3dc;max-width:60ch">Send the names or CQC numbers of your homes and we will show them ranked, with live warnings, readiness reviews and evidence packs, in a call with Kelvin Eimunjeze, founder. Kelvin combines an MSc in data science with frontline support work in regulated care.</p>
+  <div class="row"><span class="mail" id="mail">Kelvin.eimunjeze@terrascopeintelligence.co.uk</span><button class="btn" type="button" id="copy">Copy email address</button><a class="btn solid" href="mailto:Kelvin.eimunjeze@terrascopeintelligence.co.uk?subject=TerraScope%20walkthrough&amp;body=Hello%20Kelvin%2C%0A%0AWe%20would%20like%20a%20walkthrough.%0A%0AOrganisation%3A%0ANumber%20of%20homes%3A%0AGood%20times%20for%20a%20call%3A%0A">Email to book</a></div>
  </div>
 </section>
 <footer><div class="wrap"><span>© 2026 TerraScope Intelligence. All rights reserved.</span><span>Prototype showcase. The scoring method, data joins and software are proprietary and are not published on this page.</span><span>Contains public sector information licensed under the Open Government Licence v3.0.</span></div></footer>
